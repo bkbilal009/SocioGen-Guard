@@ -9,7 +9,7 @@ import streamlit as st
 from groq import APIConnectionError, APIError, AuthenticationError, Groq, RateLimitError
 
 # ==============================================================================
-# 1. PAGE CONFIGURATION & PREMIUM AI SAAS GLASSMORPHIC DESIGN SYSTEM
+# 1. PAGE CONFIGURATION & ULTRA-POLISHED AI SAAS GLASSMORPHIC DESIGN SYSTEM
 # ==============================================================================
 st.set_page_config(
     page_title="SocioGen Guard & Co-Pilot | Socio-Technical AI Workbench",
@@ -23,22 +23,18 @@ CUSTOM_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
-    --surface-void: #050811;
-    --surface-abyss: #090e1c;
-    --surface-glass: rgba(15, 23, 42, 0.68);
-    --surface-glass-elevated: rgba(23, 35, 62, 0.86);
-    --surface-card-soft: rgba(12, 19, 36, 0.58);
-    --hairline-border: rgba(148, 163, 184, 0.14);
-    --hairline-strong: rgba(129, 140, 248, 0.36);
-    --glow-indigo: rgba(99, 102, 241, 0.24);
-    --glow-cyan: rgba(34, 211, 238, 0.20);
-    --glow-emerald: rgba(16, 185, 129, 0.18);
+    --surface-void: #040710;
+    --surface-abyss: #080e1c;
+    --surface-glass: rgba(15, 23, 42, 0.72);
+    --surface-glass-elevated: rgba(24, 36, 65, 0.88);
+    --hairline-border: rgba(148, 163, 184, 0.15);
+    --hairline-accent: rgba(129, 140, 248, 0.42);
     --text-ink: #f8fafc;
     --text-slate: #94a3b8;
     --text-dim: #64748b;
 }
 
-/* Global Typography & Smooth Motion */
+/* Global Typography */
 html, body, [class*="css"], .stMarkdown, .stText, p, span, label, div {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -47,74 +43,75 @@ code, pre, .stCode, [class*="font-mono"] {
     font-family: 'JetBrains Mono', monospace !important;
 }
 
+/* Ambient Multi-Aurora Canvas */
 .stApp {
     background:
-        radial-gradient(ellipse 75% 45% at 15% 4%, rgba(99, 102, 241, 0.16), transparent 60%),
-        radial-gradient(ellipse 65% 40% at 86% 8%, rgba(34, 211, 238, 0.13), transparent 58%),
-        radial-gradient(ellipse 60% 45% at 50% 96%, rgba(16, 185, 129, 0.08), transparent 65%),
-        linear-gradient(180deg, #050811 0%, #080d1a 48%, #050811 100%);
+        radial-gradient(ellipse 80% 48% at 12% 2%, rgba(99, 102, 241, 0.20), transparent 62%),
+        radial-gradient(ellipse 70% 45% at 88% 6%, rgba(34, 211, 238, 0.16), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 52% 98%, rgba(16, 185, 129, 0.10), transparent 65%),
+        linear-gradient(180deg, #040710 0%, #080e1c 50%, #040710 100%);
     color: var(--text-ink);
     overflow-x: hidden;
 }
 
 .main .block-container {
-    max-width: 1380px;
-    padding-top: 1.35rem;
+    max-width: 1400px;
+    padding-top: 1.3rem;
     padding-bottom: 3rem;
 }
 
-/* Header & Chrome Polish */
+/* Top Chrome Polish */
 #MainMenu {visibility: hidden;}
 footer {visibility: hidden;}
 header[data-testid="stHeader"] {
-    background: rgba(5, 8, 17, 0.72);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(4, 7, 16, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-/* Sidebar Glassmorphic Studio */
+/* Sidebar Control Plane */
 section[data-testid="stSidebar"] {
-    background:
-        linear-gradient(180deg, rgba(10, 15, 29, 0.96) 0%, rgba(6, 10, 20, 0.98) 100%);
+    background: linear-gradient(180deg, rgba(10, 15, 30, 0.97) 0%, rgba(5, 9, 19, 0.99) 100%);
     border-right: 1px solid var(--hairline-border);
-    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45);
+    box-shadow: 14px 0 40px rgba(0, 0, 0, 0.5);
 }
 
 section[data-testid="stSidebar"] .block-container {
-    padding-top: 1.35rem;
+    padding-top: 1.3rem;
     padding-bottom: 2rem;
 }
 
 section[data-testid="stSidebar"] hr {
     border-color: rgba(148, 163, 184, 0.12);
-    margin: 1rem 0;
+    margin: 0.95rem 0;
 }
 
 .sidebar-brand {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(34, 211, 238, 0.08));
-    border: 1px solid rgba(129, 140, 248, 0.28);
-    border-radius: 16px;
-    padding: 1rem 1.05rem;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(34, 211, 238, 0.18), transparent 55%),
+        linear-gradient(135deg, rgba(99, 102, 241, 0.20), rgba(15, 23, 42, 0.85));
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    border-radius: 18px;
+    padding: 1.05rem 1.1rem;
     margin-bottom: 1rem;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .sidebar-brand-title {
-    font-size: 1.08rem;
+    font-size: 1.12rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: #ffffff;
-    margin: 0 0 0.2rem 0;
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
+    margin: 0 0 0.25rem 0;
 }
 
 .sidebar-brand-sub {
     font-size: 0.76rem;
     color: var(--text-slate);
-    line-height: 1.4;
+    line-height: 1.42;
     margin: 0;
 }
 
@@ -125,33 +122,38 @@ section[data-testid="stSidebar"] hr {
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: #818cf8;
-    margin: 0.25rem 0 0.55rem 0;
+    margin: 0.2rem 0 0.55rem 0;
 }
 
-/* SaaS Hero Banner */
+/* Hero Banner with Shimmer Sweep */
 .hero-banner {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(circle at 92% 15%, rgba(34, 211, 238, 0.16), transparent 42%),
-        radial-gradient(circle at 12% 85%, rgba(99, 102, 241, 0.18), transparent 45%),
-        linear-gradient(135deg, rgba(16, 24, 46, 0.92) 0%, rgba(11, 17, 34, 0.88) 55%, rgba(14, 29, 49, 0.92) 100%);
-    border: 1px solid rgba(129, 140, 248, 0.32);
-    border-radius: 24px;
-    padding: 2rem 2.25rem;
-    margin-bottom: 1.4rem;
+        radial-gradient(circle at 90% 18%, rgba(34, 211, 238, 0.18), transparent 44%),
+        radial-gradient(circle at 14% 86%, rgba(99, 102, 241, 0.22), transparent 48%),
+        linear-gradient(135deg, rgba(17, 26, 51, 0.94) 0%, rgba(11, 18, 36, 0.90) 52%, rgba(14, 31, 53, 0.94) 100%);
+    border: 1px solid rgba(129, 140, 248, 0.36);
+    border-radius: 26px;
+    padding: 2.05rem 2.3rem;
+    margin-bottom: 1.45rem;
     box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.52),
-        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    animation: heroEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        0 26px 65px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(99, 102, 241, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    animation: heroEntrance 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-banner::after {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.03) 48%, transparent 70%);
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.045), transparent);
+    transform: skewX(-18deg);
+    animation: shimmerSweep 7s infinite ease-in-out;
     pointer-events: none;
 }
 
@@ -165,20 +167,20 @@ section[data-testid="stSidebar"] hr {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #67e8f9;
-    background: rgba(8, 145, 178, 0.16);
-    border: 1px solid rgba(103, 232, 249, 0.28);
-    padding: 0.32rem 0.78rem;
+    background: rgba(8, 145, 178, 0.18);
+    border: 1px solid rgba(103, 232, 249, 0.32);
+    padding: 0.34rem 0.82rem;
     border-radius: 999px;
     margin-bottom: 0.85rem;
-    box-shadow: 0 4px 14px rgba(6, 182, 212, 0.12);
+    box-shadow: 0 4px 16px rgba(6, 182, 212, 0.15);
 }
 
 .hero-title {
-    font-size: clamp(1.75rem, 3vw, 2.45rem);
+    font-size: clamp(1.85rem, 3.1vw, 2.55rem);
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.12;
-    margin: 0 0 0.55rem 0;
+    margin: 0 0 0.6rem 0;
     background: linear-gradient(100deg, #ffffff 0%, #e2e8f0 48%, #67e8f9 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -186,16 +188,16 @@ section[data-testid="stSidebar"] hr {
 
 .hero-subtitle {
     color: #94a3b8;
-    font-size: 0.98rem;
-    line-height: 1.6;
-    max-width: 900px;
-    margin: 0 0 1.2rem 0;
+    font-size: 0.99rem;
+    line-height: 1.62;
+    max-width: 920px;
+    margin: 0 0 1.25rem 0;
 }
 
 .badge-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.65rem;
     align-items: center;
 }
 
@@ -203,52 +205,52 @@ section[data-testid="stSidebar"] hr {
     display: inline-flex;
     align-items: center;
     gap: 0.42rem;
-    font-size: 0.77rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    padding: 0.36rem 0.85rem;
+    padding: 0.38rem 0.9rem;
     border-radius: 999px;
     border: 1px solid var(--hairline-border);
-    background: rgba(10, 16, 31, 0.76);
-    backdrop-filter: blur(8px);
+    background: rgba(9, 15, 30, 0.8);
+    backdrop-filter: blur(10px);
     color: #e2e8f0;
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .status-pill:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
 }
 
 .pill-indigo {
-    border-color: rgba(129, 140, 248, 0.42);
+    border-color: rgba(129, 140, 248, 0.45);
     color: #c7d2fe;
-    background: rgba(79, 70, 229, 0.16);
+    background: rgba(79, 70, 229, 0.18);
 }
 
 .pill-cyan {
-    border-color: rgba(34, 211, 238, 0.42);
+    border-color: rgba(34, 211, 238, 0.45);
     color: #a5f3fc;
-    background: rgba(8, 145, 178, 0.16);
+    background: rgba(8, 145, 178, 0.18);
 }
 
 .pill-emerald {
-    border-color: rgba(52, 211, 153, 0.42);
+    border-color: rgba(52, 211, 153, 0.45);
     color: #a7f3d0;
-    background: rgba(5, 150, 105, 0.16);
+    background: rgba(5, 150, 105, 0.18);
 }
 
-/* Command Input Stage */
+/* Composer Stage */
 .composer-header-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.55rem;
 }
 
 .composer-title {
-    font-size: 0.98rem;
+    font-size: 1.0rem;
     font-weight: 700;
     color: #f1f5f9;
     letter-spacing: -0.01em;
@@ -262,64 +264,64 @@ section[data-testid="stSidebar"] hr {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.74rem;
     color: #cbd5e1;
-    background: rgba(15, 23, 42, 0.78);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    padding: 0.26rem 0.7rem;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    padding: 0.28rem 0.78rem;
     border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .stTextArea textarea {
-    background: rgba(11, 17, 32, 0.78) !important;
-    backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(148, 163, 184, 0.2) !important;
-    border-radius: 16px !important;
+    background: rgba(10, 16, 31, 0.82) !important;
+    backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    border-radius: 18px !important;
     color: #f8fafc !important;
     font-size: 0.95rem !important;
-    line-height: 1.6 !important;
-    padding: 0.95rem 1.1rem !important;
-    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+    line-height: 1.62 !important;
+    padding: 1rem 1.15rem !important;
+    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.38) !important;
     transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease !important;
 }
 
 .stTextArea textarea:focus {
-    background: rgba(15, 23, 42, 0.9) !important;
-    border-color: rgba(99, 102, 241, 0.65) !important;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18), inset 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+    background: rgba(15, 23, 42, 0.94) !important;
+    border-color: rgba(129, 140, 248, 0.72) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.20), inset 0 2px 12px rgba(0, 0, 0, 0.38) !important;
 }
 
-/* Buttons & Micro-Interactions */
+/* Interactive Buttons */
 .stButton > button {
-    border-radius: 12px !important;
+    border-radius: 13px !important;
     font-weight: 600 !important;
     transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .stButton > button:not([kind="primary"]) {
-    background: rgba(15, 23, 42, 0.75) !important;
+    background: rgba(15, 23, 42, 0.78) !important;
     color: #e2e8f0 !important;
-    border: 1px solid rgba(148, 163, 184, 0.22) !important;
-    backdrop-filter: blur(8px);
+    border: 1px solid rgba(148, 163, 184, 0.24) !important;
+    backdrop-filter: blur(10px);
 }
 
 .stButton > button:not([kind="primary"]):hover {
-    background: rgba(30, 41, 59, 0.92) !important;
-    border-color: rgba(129, 140, 248, 0.45) !important;
+    background: rgba(30, 41, 59, 0.94) !important;
+    border-color: rgba(129, 140, 248, 0.48) !important;
     transform: translateY(-1.5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
 .stButton > button[kind="primary"] {
-    position: relative;
     background: linear-gradient(135deg, #4f46e5 0%, #6366f1 48%, #0891b2 100%) !important;
     color: #ffffff !important;
-    border: 1px solid rgba(165, 180, 252, 0.45) !important;
-    padding: 0.68rem 1.35rem !important;
-    box-shadow: 0 10px 28px rgba(79, 70, 229, 0.38), 0 1px 0 rgba(255, 255, 255, 0.2) inset !important;
+    border: 1px solid rgba(165, 180, 252, 0.5) !important;
+    padding: 0.72rem 1.4rem !important;
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
 .stButton > button[kind="primary"]:hover {
     transform: translateY(-2px) scale(1.008);
-    box-shadow: 0 16px 34px rgba(6, 182, 212, 0.35), 0 10px 28px rgba(79, 70, 229, 0.42) !important;
+    box-shadow: 0 16px 36px rgba(6, 182, 212, 0.36), 0 12px 30px rgba(79, 70, 229, 0.45) !important;
     border-color: #67e8f9 !important;
 }
 
@@ -334,26 +336,27 @@ section[data-testid="stSidebar"] hr {
     justify-content: space-between;
     align-items: center;
     gap: 0.65rem;
-    background: rgba(12, 19, 36, 0.72);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-radius: 14px;
-    padding: 0.62rem 1rem;
-    margin-bottom: 1rem;
+    background: rgba(12, 19, 37, 0.78);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(129, 140, 248, 0.22);
+    border-radius: 15px;
+    padding: 0.68rem 1.05rem;
+    margin-bottom: 1.05rem;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.77rem;
     color: #94a3b8;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     animation: cardFadeUp 0.4s ease-out both;
 }
 
 .telemetry-dot {
     display: inline-block;
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #10b981;
-    box-shadow: 0 0 10px #10b981;
-    margin-right: 0.4rem;
+    box-shadow: 0 0 12px #10b981;
+    margin-right: 0.45rem;
     animation: pulseGlow 2.2s infinite ease-in-out;
 }
 
@@ -361,22 +364,23 @@ section[data-testid="stSidebar"] hr {
 .kpi-card {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(160deg, rgba(19, 29, 52, 0.78) 0%, rgba(12, 18, 34, 0.72) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(160deg, rgba(20, 31, 56, 0.82) 0%, rgba(11, 18, 34, 0.76) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--hairline-border);
-    border-radius: 18px;
-    padding: 1.25rem 1.35rem;
+    border-top: 2px solid rgba(129, 140, 248, 0.45);
+    border-radius: 20px;
+    padding: 1.3rem 1.4rem;
     height: 100%;
     transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     animation: cardFadeUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .kpi-card:hover {
     transform: translateY(-4px);
-    border-color: var(--hairline-strong);
-    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.44), 0 0 28px rgba(99, 102, 241, 0.15);
+    border-color: var(--hairline-accent);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.46), 0 0 32px rgba(99, 102, 241, 0.18);
 }
 
 .kpi-label {
@@ -390,27 +394,27 @@ section[data-testid="stSidebar"] hr {
 }
 
 .kpi-value {
-    font-size: 1.42rem;
+    font-size: 1.44rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: var(--text-ink);
     line-height: 1.22;
-    margin-bottom: 0.38rem;
+    margin-bottom: 0.4rem;
 }
 
 .kpi-meta {
-    font-size: 0.81rem;
+    font-size: 0.82rem;
     color: var(--text-slate);
-    line-height: 1.4;
+    line-height: 1.42;
 }
 
 /* Three-Tier Taxonomy Cards */
 .taxonomy-box {
-    background: linear-gradient(155deg, rgba(15, 23, 42, 0.82), rgba(10, 15, 29, 0.78));
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(129, 140, 248, 0.22);
-    border-radius: 16px;
-    padding: 1.05rem 1.2rem;
+    background: linear-gradient(155deg, rgba(16, 25, 46, 0.86), rgba(9, 15, 29, 0.80));
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(129, 140, 248, 0.24);
+    border-radius: 18px;
+    padding: 1.1rem 1.25rem;
     height: 100%;
     margin-bottom: 0.75rem;
     transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -418,9 +422,9 @@ section[data-testid="stSidebar"] hr {
 }
 
 .taxonomy-box:hover {
-    transform: translateY(-2px);
-    border-color: rgba(103, 232, 249, 0.42);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    transform: translateY(-3px);
+    border-color: rgba(103, 232, 249, 0.48);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
 }
 
 .taxonomy-tier-title {
@@ -430,33 +434,33 @@ section[data-testid="stSidebar"] hr {
     color: #818cf8;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.38rem;
 }
 
 .taxonomy-tier-body {
     font-size: 0.86rem;
     color: #cbd5e1;
-    line-height: 1.52;
+    line-height: 1.54;
 }
 
 /* Glassmorphic Editorial Cards */
 .glass-card {
-    background: linear-gradient(160deg, rgba(17, 26, 48, 0.76) 0%, rgba(11, 17, 32, 0.72) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(160deg, rgba(18, 27, 50, 0.80) 0%, rgba(10, 16, 31, 0.74) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--hairline-border);
-    border-radius: 18px;
-    padding: 1.35rem 1.45rem;
-    margin-bottom: 1.05rem;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
     animation: cardFadeUp 0.45s ease-out both;
 }
 
 .glass-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(148, 163, 184, 0.28);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2.5px);
+    border-color: rgba(129, 140, 248, 0.34);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
 }
 
 .card-header {
@@ -465,13 +469,13 @@ section[data-testid="stSidebar"] hr {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-bottom: 0.8rem;
-    padding-bottom: 0.65rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.68rem;
     border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 .card-title {
-    font-size: 1.03rem;
+    font-size: 1.04rem;
     font-weight: 700;
     letter-spacing: -0.015em;
     color: #f8fafc;
@@ -487,51 +491,51 @@ section[data-testid="stSidebar"] hr {
     font-size: 0.71rem;
     font-weight: 700;
     letter-spacing: 0.04em;
-    padding: 0.26rem 0.72rem;
+    padding: 0.28rem 0.76rem;
     border-radius: 999px;
     white-space: nowrap;
 }
 
 .risk-low {
-    background: rgba(16, 185, 129, 0.15);
+    background: rgba(16, 185, 129, 0.16);
     color: #6ee7b7;
-    border: 1px solid rgba(16, 185, 129, 0.38);
-    box-shadow: 0 0 14px rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.40);
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.14);
 }
 
 .risk-verify {
-    background: rgba(245, 158, 11, 0.16);
+    background: rgba(245, 158, 11, 0.17);
     color: #fcd34d;
-    border: 1px solid rgba(245, 158, 11, 0.42);
-    box-shadow: 0 0 14px rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.44);
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.14);
 }
 
 .risk-high {
-    background: rgba(244, 63, 94, 0.16);
+    background: rgba(244, 63, 94, 0.17);
     color: #fda4af;
-    border: 1px solid rgba(244, 63, 94, 0.42);
-    box-shadow: 0 0 14px rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(244, 63, 94, 0.44);
+    box-shadow: 0 0 16px rgba(244, 63, 94, 0.16);
 }
 
 /* Audit & Workflow List Items */
 .audit-item {
-    background: rgba(13, 20, 38, 0.68);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(148, 163, 184, 0.1);
+    background: rgba(13, 21, 40, 0.72);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(148, 163, 184, 0.11);
     border-left: 3.5px solid #6366f1;
-    border-radius: 12px;
-    padding: 0.78rem 1rem;
-    margin-bottom: 0.6rem;
+    border-radius: 13px;
+    padding: 0.8rem 1.05rem;
+    margin-bottom: 0.62rem;
     font-size: 0.9rem;
-    line-height: 1.52;
+    line-height: 1.54;
     color: #e2e8f0;
     transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
 .audit-item:hover {
-    transform: translateX(3px);
-    background: rgba(20, 30, 56, 0.85);
-    border-color: rgba(148, 163, 184, 0.22);
+    transform: translateX(4px);
+    background: rgba(22, 33, 62, 0.88);
+    border-color: rgba(148, 163, 184, 0.24);
 }
 
 .audit-item.amber { border-left-color: #f59e0b; }
@@ -541,19 +545,19 @@ section[data-testid="stSidebar"] hr {
 
 /* Navigation Tabs */
 .stTabs [data-baseweb="tab-list"] {
-    gap: 0.45rem;
-    background: rgba(11, 17, 32, 0.82);
-    backdrop-filter: blur(12px);
-    padding: 0.45rem;
-    border-radius: 16px;
+    gap: 0.48rem;
+    background: rgba(11, 17, 32, 0.85);
+    backdrop-filter: blur(14px);
+    padding: 0.48rem;
+    border-radius: 17px;
     border: 1px solid var(--hairline-border);
-    margin-bottom: 1rem;
+    margin-bottom: 1.05rem;
     flex-wrap: wrap;
 }
 
 .stTabs [data-baseweb="tab"] {
-    border-radius: 11px;
-    padding: 0.6rem 1.05rem;
+    border-radius: 12px;
+    padding: 0.62rem 1.08rem;
     font-weight: 600;
     font-size: 0.88rem;
     color: #94a3b8;
@@ -563,42 +567,42 @@ section[data-testid="stSidebar"] hr {
 
 .stTabs [data-baseweb="tab"]:hover {
     color: #e2e8f0;
-    background: rgba(30, 41, 59, 0.55);
+    background: rgba(30, 41, 59, 0.6);
 }
 
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(8, 145, 178, 0.22)) !important;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.30), rgba(8, 145, 178, 0.24)) !important;
     color: #ffffff !important;
-    border: 1px solid rgba(129, 140, 248, 0.48) !important;
-    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.22);
+    border: 1px solid rgba(129, 140, 248, 0.50) !important;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
 }
 
 /* Code & Dataframe Polish */
 .stCode {
-    border-radius: 14px !important;
+    border-radius: 15px !important;
     border: 1px solid rgba(148, 163, 184, 0.16) !important;
-    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
+    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.38);
 }
 
 [data-testid="stDataFrame"] {
-    border-radius: 14px;
+    border-radius: 15px;
     overflow: hidden;
     border: 1px solid rgba(148, 163, 184, 0.16);
 }
 
 /* Checkboxes */
 .stCheckbox label {
-    background: rgba(13, 20, 38, 0.55);
-    border: 1px solid rgba(148, 163, 184, 0.1);
-    border-radius: 11px;
-    padding: 0.55rem 0.85rem;
+    background: rgba(13, 21, 40, 0.62);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 12px;
+    padding: 0.58rem 0.9rem;
     width: 100%;
     transition: background 0.18s ease, border-color 0.18s ease;
 }
 
 .stCheckbox label:hover {
-    background: rgba(20, 30, 56, 0.78);
-    border-color: rgba(129, 140, 248, 0.35);
+    background: rgba(22, 33, 62, 0.84);
+    border-color: rgba(129, 140, 248, 0.38);
 }
 
 /* Keyframe Animations */
@@ -617,18 +621,23 @@ section[data-testid="stSidebar"] hr {
     50% { opacity: 0.55; transform: scale(1.25); }
 }
 
+@keyframes shimmerSweep {
+    0%, 70% { left: -120%; }
+    100% { left: 160%; }
+}
+
 /* Responsive Adjustments */
 @media (max-width: 768px) {
     .hero-banner {
         padding: 1.35rem 1.25rem;
-        border-radius: 18px;
+        border-radius: 20px;
     }
     .kpi-card, .glass-card, .taxonomy-box {
-        padding: 1rem 1.05rem;
-        border-radius: 14px;
+        padding: 1.05rem 1.1rem;
+        border-radius: 16px;
     }
     .kpi-value {
-        font-size: 1.22rem;
+        font-size: 1.24rem;
     }
 }
 </style>
@@ -742,15 +751,15 @@ DEMO_PRESETS: Dict[str, Dict[str, Any]] = {
 }
 
 GROQ_MODELS: Dict[str, Dict[str, str]] = {
-    "llama-3.3-70b-versatile": {
-        "label": "Llama 3.3 70B Versatile (Deep Reasoning)",
+    "openai/gpt-oss-120b": {
+        "label": "GPT-OSS 120B (Deep Reasoning)",
         "sustainability_tag": "Balanced Compute · High Epistemic Depth",
         "eco_note": "Recommended for complex BPMN/UML modeling, multi-pillar governance audits, and nuanced XAI synthesis.",
     },
-    "llama-3.1-8b-instant": {
-        "label": "Llama 3.1 8B Instant (Eco / Frugal Mode)",
+    "openai/gpt-oss-20b": {
+        "label": "GPT-OSS 20B (Eco / Frugal Mode)",
         "sustainability_tag": "Green AI · Ultra-Low Compute Footprint",
-        "eco_note": "Operationalizes Feuerriegel et al.'s Green AI guidance: ~8x lower compute energy & sub-second LPU latency.",
+        "eco_note": "Operationalizes Feuerriegel et al.'s Green AI guidance with high throughput and low compute overhead.",
     },
 }
 
@@ -875,7 +884,7 @@ Return a single valid JSON object (no markdown fences around the root JSON, no t
         "pillar": "5. Environmental Footprint & Compute Frugality (Green AI)",
         "severity": "LOW",
         "risk_analysis": "Token bloat, unnecessary large-model calls, and compute sustainability impact.",
-        "guardrail_control": "Concrete right-sizing (e.g., 8B instant routing, prompt compression, caching)."
+        "guardrail_control": "Concrete right-sizing (e.g., 20B frugal routing, prompt compression, caching)."
       }},
       {{
         "pillar": "6. Over-Reliance & Trust Calibration (Artificial Mind)",
@@ -980,7 +989,7 @@ def extract_json_payload(raw_text: str) -> Optional[Dict[str, Any]]:
 
 def build_fallback_structure(raw_text: str, model_id: str, department: str) -> Dict[str, Any]:
     """Guarantees the UI never breaks if a model returns non-JSON Markdown."""
-    eco_mode = "Frugal Fast Inference" if "8b" in model_id else "Balanced Deep Reasoning"
+    eco_mode = "Frugal Fast Inference" if "20b" in model_id else "Balanced Deep Reasoning"
     return {
         "executive_kpis": {
             "trust_score": 72,
@@ -1053,7 +1062,7 @@ def build_fallback_structure(raw_text: str, model_id: str, department: str) -> D
                     "pillar": "5. Environmental Footprint & Compute Frugality (Green AI)",
                     "severity": "LOW",
                     "risk_analysis": "Excessive token generation increases compute overhead.",
-                    "guardrail_control": "Use concise prompts and right-sized models such as Llama 3.1 8B Instant.",
+                    "guardrail_control": "Use concise prompts and right-sized models such as GPT-OSS 20B.",
                 },
                 {
                     "pillar": "6. Over-Reliance & Trust Calibration (Artificial Mind)",
@@ -1170,7 +1179,7 @@ def run_sociogen_analysis(
     except AuthenticationError:
         return None, {}, "Authentication failed with configured Groq credentials. Please verify `GROQ_API_KEY` in Streamlit Secrets."
     except RateLimitError:
-        return None, {}, "Groq rate limit reached. Wait a few seconds or switch to `llama-3.1-8b-instant` (Eco Mode)."
+        return None, {}, "Groq rate limit reached. Wait a few seconds or switch to `openai/gpt-oss-20b` (Eco Mode)."
     except APIConnectionError:
         return None, {}, "Unable to reach Groq API servers. Check your network connection and retry."
     except APIError as err:

@@ -380,7 +380,7 @@ IS_DEPARTMENTS: Dict[str, Dict[str, str]] = {
     "2. Decision Analytics & Data Science": {
         "focus": "Privacy-conscious workflow design, hallucination mitigation protocols, and translating complex XAI outputs (SHAP/LIME) into plain executive language.",
         "modeling_lens": "Decision tables, confidence calibration thresholds, and data-lineage verification pipelines.",
-        "socio_technical_priority": "Surfacing probabilistic uncertainty ($P(Y\vert{}X)$ vs. $P(X,Y)$) so decision-makers avoid automation bias.",
+        "socio_technical_priority": "Surfacing probabilistic uncertainty (P(Y|X) vs. P(X,Y)) so decision-makers avoid automation bias.",
     },
     "3. Digital Business Management & Leadership": {
         "focus": "Defining human-AI role splits, smart workplace assistant guidelines, and upskilling profiles (e.g., prompt & governance leads).",
@@ -450,8 +450,8 @@ DEMO_PRESETS: Dict[str, Dict[str, Any]] = {
         "temperature": 0.2,
         "tagline": "Translating SHAP/LIME credit risk signals into fair, plain-language customer explanations.",
         "prompt": (
-            "A retail bank uses a gradient-boosted credit underwriting model ($P(Y\vert{}X)$) paired with SHAP feature attributions to "
-            "evaluate small-business loan applications. We want to deploy a Generative AI Co-Pilot ($P(X,Y)$) that translates raw SHAP "
+            "A retail bank uses a gradient-boosted credit underwriting model (P(Y|X)) paired with SHAP feature attributions to "
+            "evaluate small-business loan applications. We want to deploy a Generative AI Co-Pilot (P(X,Y)) that translates raw SHAP "
             "scores into personalized, empathetic, plain-language adverse-action notices and actionable credit-improvement steps for "
             "applicants, while assisting loan officers during borderline reviews. Audit the risk of the LLM inventing ungrounded "
             "approval promises, proxy demographic bias, and regulatory non-compliance, and design calibrated-trust UX safeguards."
@@ -502,7 +502,7 @@ def build_system_prompt(department: str, strictness: str, model_id: str) -> str:
 *"Generative AI"* by Stefan Feuerriegel, Jochen Hartmann, Christian Janiesch, and Patrick Zschech (*Business & Information Systems Engineering*).
 
 ### Theoretical & Architectural Mandate
-1. **Discriminative vs. Generative Paradigm**: Explicitly contrast discriminative predictive analytics ($P(Y\vert{}X)$) with generative distribution modeling ($P(X,Y)$ or $P(X)$) where relevant to the scenario.
+1. **Discriminative vs. Generative Paradigm**: Explicitly contrast discriminative predictive analytics ($P(Y\\vert X)$) with generative distribution modeling ($P(X,Y)$ or $P(X)$) where relevant to the scenario.
 2. **Three-Tiered Taxonomy**:
    - **Model Level**: Token prediction mechanics, self-attention/transformers, RLHF alignment boundaries, and probabilistic error modes.
    - **System Level**: Inference orchestration, RAG/retrieval grounding, latency/compute frugality (Green AI), and API data boundaries.
@@ -689,7 +689,6 @@ def extract_json_payload(raw_text: str) -> Optional[Dict[str, Any]]:
     if not raw_text:
         return None
     cleaned = raw_text.strip()
-    # Strip ```json ... ``` fences if present
     cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\s*```$", "", cleaned)
 
@@ -700,7 +699,6 @@ def extract_json_payload(raw_text: str) -> Optional[Dict[str, Any]]:
     except json.JSONDecodeError:
         pass
 
-    # Fallback: locate outermost braces
     start = cleaned.find("{")
     end = cleaned.rfind("}")
     if start != -1 and end != -1 and end > start:
@@ -731,7 +729,7 @@ def build_fallback_structure(raw_text: str, model_id: str, department: str) -> D
             "application_level": f"Scoped to {department} with human-in-the-loop co-creation controls.",
         },
         "tab1_cocreation_bpm": {
-            "paradigm_shift_note": "Generative AI ($P(X,Y)$) drafts structured artifacts that human experts validate.",
+            "paradigm_shift_note": "Generative AI (P(X,Y)) drafts structured artifacts that human experts validate.",
             "ai_agentic_tasks": [
                 "Synthesize initial workflow structure and process documentation.",
                 "Highlight candidate bottlenecks and automation opportunities.",
@@ -851,7 +849,6 @@ def run_sociogen_analysis(
     start_time = time.perf_counter()
 
     try:
-        # Attempt structured JSON mode first for guaranteed schema fidelity
         try:
             completion = client.chat.completions.create(
                 model=model_id,
@@ -864,7 +861,6 @@ def run_sociogen_analysis(
                 response_format={"type": "json_object"},
             )
         except APIError:
-            # Fallback if a specific model/endpoint rejects response_format
             completion = client.chat.completions.create(
                 model=model_id,
                 messages=[
@@ -1106,7 +1102,6 @@ with st.sidebar:
     st.markdown("### 🛡️ SocioGen Control Studio")
     st.caption("Feuerriegel et al. (*BISE*) · Socio-Technical AI Workbench")
 
-    # Authentication block
     with st.expander("🔑 Groq API Authentication", expanded=True):
         manual_key = st.text_input(
             "Groq API Key",
@@ -1122,7 +1117,6 @@ with st.sidebar:
 
     st.markdown("---")
 
-    # Quick Hackathon Demo Presets
     st.markdown("#### ⚡ Instant Demo Presets")
     st.selectbox(
         "Load Curated Scenario (<10s Test)",
@@ -1136,7 +1130,6 @@ with st.sidebar:
 
     st.markdown("---")
 
-    # IS Research Department Lens
     st.markdown("#### 🏛️ IS Department Lens")
     department_choice = st.selectbox(
         "7 Future Research Domains",
@@ -1149,7 +1142,6 @@ with st.sidebar:
 
     st.markdown("---")
 
-    # Groq Model & Governance Parameters
     st.markdown("#### ⚙️ Inference & Audit Parameters")
     model_choice = st.selectbox(
         "Groq Foundation Model",
@@ -1198,7 +1190,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Scenario Input Card
 st.markdown("#### 📝 Workflow, Business Problem, or AI Draft to Co-Create & Audit")
 scenario_text = st.text_area(
     label="Scenario Input",
@@ -1263,7 +1254,6 @@ if result:
     tax = result.get("taxonomy_mapping", {})
     trust_score = int(kpis.get("trust_score", 75))
 
-    # Color accent based on calibrated trust score
     if trust_score >= 80:
         score_color = "#10b981"
         score_icon = "🟢"
@@ -1276,7 +1266,6 @@ if result:
 
     st.markdown("---")
 
-    # Telemetry bar
     st.markdown(
         f"""
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
@@ -1291,7 +1280,6 @@ if result:
         unsafe_allow_html=True,
     )
 
-    # 4-Card Executive KPI Strip
     kpi_c1, kpi_c2, kpi_c3, kpi_c4 = st.columns(4)
     with kpi_c1:
         st.markdown(
@@ -1340,7 +1328,6 @@ if result:
 
     st.markdown("<div style='height:0.85rem;'></div>", unsafe_allow_html=True)
 
-    # Three-Tiered Taxonomy Ribbon (Model / System / Application)
     tx1, tx2, tx3 = st.columns(3)
     with tx1:
         st.markdown(
@@ -1373,7 +1360,6 @@ if result:
             unsafe_allow_html=True,
         )
 
-    # 4 Interactive Workspace Modules
     tab1, tab2, tab3, tab4 = st.tabs([
         "🧩 1. Co-Creation & BPM Blueprint",
         "🔍 2. Hallucination & Verifiability Audit",
@@ -1381,9 +1367,6 @@ if result:
         "📢 4. Plain-Language Explainer & Export",
     ])
 
-    # --------------------------------------------------------------------------
-    # TAB 1: CO-CREATION & BPM BLUEPRINT
-    # --------------------------------------------------------------------------
     with tab1:
         t1 = result.get("tab1_cocreation_bpm", {})
         st.markdown(
@@ -1419,9 +1402,6 @@ if result:
         st.markdown("##### 📐 Enterprise Modeling Specification (BPMN 2.0 / UML / ER Blueprint)")
         st.code(str(t1.get("enterprise_model_spec", "")), language="text")
 
-    # --------------------------------------------------------------------------
-    # TAB 2: HALLUCINATION & VERIFIABILITY AUDIT
-    # --------------------------------------------------------------------------
     with tab2:
         t2 = result.get("tab2_verifiability_audit", {})
         overall_badge = render_risk_badge(t2.get("overall_verifiability_badge", "VERIFY"))
@@ -1463,9 +1443,6 @@ if result:
         for idx, check_item in enumerate(t2.get("verification_checklist", [])):
             st.checkbox(check_item, key=f"verify_chk_{idx}")
 
-    # --------------------------------------------------------------------------
-    # TAB 3: SOCIO-TECHNICAL RISK & GOVERNANCE GUARDRAILS
-    # --------------------------------------------------------------------------
     with tab3:
         t3 = result.get("tab3_governance_guardrails", {})
         pillars = t3.get("risk_pillars", [])
@@ -1516,9 +1493,6 @@ if result:
         for idx, comp_item in enumerate(t3.get("compliance_checklist", [])):
             st.checkbox(comp_item, key=f"gov_chk_{idx}")
 
-    # --------------------------------------------------------------------------
-    # TAB 4: PLAIN-LANGUAGE EXECUTIVE EXPLAINER & EXPORT
-    # --------------------------------------------------------------------------
     with tab4:
         t4 = result.get("tab4_executive_explainer", {})
         st.markdown(
@@ -1579,7 +1553,6 @@ if result:
             )
 
 else:
-    # Empty / Initial Onboarding State
     st.markdown("---")
     st.markdown("#### 🧭 Research-to-Practice Architecture (Feuerriegel et al.)")
     g1, g2, g3, g4 = st.columns(4)

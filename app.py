@@ -9,10 +9,10 @@ import streamlit as st
 from groq import APIConnectionError, APIError, AuthenticationError, Groq, RateLimitError
 
 # ==============================================================================
-# 1. PAGE CONFIGURATION & CUSTOM EDITORIAL GLASSMORPHIC CSS ENGINE
+# 1. PAGE CONFIGURATION & PREMIUM AI SAAS GLASSMORPHIC DESIGN SYSTEM
 # ==============================================================================
 st.set_page_config(
-    page_title="SocioGen Guard & Co-Pilot | Verifiable Socio-Technical AI Workbench",
+    page_title="SocioGen Guard & Co-Pilot | Socio-Technical AI Workbench",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -20,78 +20,138 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg-primary: #070b14;
-    --bg-secondary: #0d1424;
-    --bg-card: rgba(17, 25, 44, 0.72);
-    --bg-card-hover: rgba(24, 35, 60, 0.88);
-    --border-subtle: rgba(148, 163, 184, 0.14);
-    --border-accent: rgba(99, 102, 241, 0.45);
-    --accent-indigo: #6366f1;
-    --accent-cyan: #06b6d4;
-    --accent-emerald: #10b981;
-    --accent-amber: #f59e0b;
-    --accent-rose: #f43f5e;
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --surface-void: #050811;
+    --surface-abyss: #090e1c;
+    --surface-glass: rgba(15, 23, 42, 0.68);
+    --surface-glass-elevated: rgba(23, 35, 62, 0.86);
+    --surface-card-soft: rgba(12, 19, 36, 0.58);
+    --hairline-border: rgba(148, 163, 184, 0.14);
+    --hairline-strong: rgba(129, 140, 248, 0.36);
+    --glow-indigo: rgba(99, 102, 241, 0.24);
+    --glow-cyan: rgba(34, 211, 238, 0.20);
+    --glow-emerald: rgba(16, 185, 129, 0.18);
+    --text-ink: #f8fafc;
+    --text-slate: #94a3b8;
+    --text-dim: #64748b;
 }
 
-/* Base App Styling */
-html, body, [class*="css"] {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+/* Global Typography & Smooth Motion */
+html, body, [class*="css"], .stMarkdown, .stText, p, span, label, div {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+code, pre, .stCode, [class*="font-mono"] {
+    font-family: 'JetBrains Mono', monospace !important;
 }
 
 .stApp {
     background:
-        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.12), transparent 34%),
-        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.08), transparent 40%),
-        linear-gradient(180deg, #060912 0%, #0a101f 55%, #070b14 100%);
-    color: var(--text-primary);
+        radial-gradient(ellipse 75% 45% at 15% 4%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 86% 8%, rgba(34, 211, 238, 0.13), transparent 58%),
+        radial-gradient(ellipse 60% 45% at 50% 96%, rgba(16, 185, 129, 0.08), transparent 65%),
+        linear-gradient(180deg, #050811 0%, #080d1a 48%, #050811 100%);
+    color: var(--text-ink);
+    overflow-x: hidden;
 }
 
-/* Sidebar Glass Styling */
-section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, rgba(11, 17, 32, 0.96) 0%, rgba(8, 12, 24, 0.98) 100%);
-    border-right: 1px solid var(--border-subtle);
+.main .block-container {
+    max-width: 1380px;
+    padding-top: 1.35rem;
+    padding-bottom: 3rem;
 }
 
-section[data-testid="stSidebar"] .block-container {
-    padding-top: 1.4rem;
-}
-
-/* Hide default Streamlit chrome clutter */
+/* Header & Chrome Polish */
 #MainMenu {visibility: hidden;}
 footer {visibility: hidden;}
 header[data-testid="stHeader"] {
-    background: rgba(7, 11, 20, 0.65);
-    backdrop-filter: blur(12px);
+    background: rgba(5, 8, 17, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
 }
 
-/* Hero Banner */
+/* Sidebar Glassmorphic Studio */
+section[data-testid="stSidebar"] {
+    background:
+        linear-gradient(180deg, rgba(10, 15, 29, 0.96) 0%, rgba(6, 10, 20, 0.98) 100%);
+    border-right: 1px solid var(--hairline-border);
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45);
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 1.35rem;
+    padding-bottom: 2rem;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(148, 163, 184, 0.12);
+    margin: 1rem 0;
+}
+
+.sidebar-brand {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(34, 211, 238, 0.08));
+    border: 1px solid rgba(129, 140, 248, 0.28);
+    border-radius: 16px;
+    padding: 1rem 1.05rem;
+    margin-bottom: 1rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.sidebar-brand-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 0 0 0.2rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.sidebar-brand-sub {
+    font-size: 0.76rem;
+    color: var(--text-slate);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.sidebar-section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #818cf8;
+    margin: 0.25rem 0 0.55rem 0;
+}
+
+/* SaaS Hero Banner */
 .hero-banner {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, rgba(19, 28, 51, 0.92) 0%, rgba(15, 23, 42, 0.86) 50%, rgba(17, 34, 54, 0.92) 100%);
-    border: 1px solid rgba(99, 102, 241, 0.32);
-    border-radius: 20px;
-    padding: 1.85rem 2.1rem;
-    margin-bottom: 1.35rem;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    animation: fadeSlideDown 0.55s ease-out;
+    background:
+        radial-gradient(circle at 92% 15%, rgba(34, 211, 238, 0.16), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(99, 102, 241, 0.18), transparent 45%),
+        linear-gradient(135deg, rgba(16, 24, 46, 0.92) 0%, rgba(11, 17, 34, 0.88) 55%, rgba(14, 29, 49, 0.92) 100%);
+    border: 1px solid rgba(129, 140, 248, 0.32);
+    border-radius: 24px;
+    padding: 2rem 2.25rem;
+    margin-bottom: 1.4rem;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.52),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    animation: heroEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.hero-banner::before {
+.hero-banner::after {
     content: "";
     position: absolute;
-    top: -60%;
-    right: -12%;
-    width: 380px;
-    height: 380px;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, transparent 70%);
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.03) 48%, transparent 70%);
     pointer-events: none;
 }
 
@@ -100,139 +160,320 @@ header[data-testid="stHeader"] {
     align-items: center;
     gap: 0.45rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-size: 0.71rem;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.1);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    padding: 0.28rem 0.72rem;
+    color: #67e8f9;
+    background: rgba(8, 145, 178, 0.16);
+    border: 1px solid rgba(103, 232, 249, 0.28);
+    padding: 0.32rem 0.78rem;
     border-radius: 999px;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
+    box-shadow: 0 4px 14px rgba(6, 182, 212, 0.12);
 }
 
 .hero-title {
-    font-size: 2.05rem;
+    font-size: clamp(1.75rem, 3vw, 2.45rem);
     font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.18;
-    margin: 0 0 0.45rem 0;
-    background: linear-gradient(95deg, #ffffff 0%, #cbd5e1 55%, #67e8f9 100%);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin: 0 0 0.55rem 0;
+    background: linear-gradient(100deg, #ffffff 0%, #e2e8f0 48%, #67e8f9 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .hero-subtitle {
     color: #94a3b8;
-    font-size: 0.97rem;
-    line-height: 1.55;
-    max-width: 880px;
-    margin: 0 0 1.05rem 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    max-width: 900px;
+    margin: 0 0 1.2rem 0;
 }
 
 .badge-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
+    gap: 0.6rem;
     align-items: center;
 }
 
 .status-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.38rem;
-    font-size: 0.76rem;
+    gap: 0.42rem;
+    font-size: 0.77rem;
     font-weight: 600;
-    padding: 0.32rem 0.78rem;
+    padding: 0.36rem 0.85rem;
     border-radius: 999px;
-    border: 1px solid var(--border-subtle);
-    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid var(--hairline-border);
+    background: rgba(10, 16, 31, 0.76);
+    backdrop-filter: blur(8px);
     color: #e2e8f0;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .status-pill:hover {
-    transform: translateY(-1px);
-    border-color: rgba(99, 102, 241, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
-.pill-indigo { border-color: rgba(99, 102, 241, 0.4); color: #a5b4fc; background: rgba(99, 102, 241, 0.12); }
-.pill-cyan { border-color: rgba(6, 182, 212, 0.4); color: #67e8f9; background: rgba(6, 182, 212, 0.12); }
-.pill-emerald { border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+.pill-indigo {
+    border-color: rgba(129, 140, 248, 0.42);
+    color: #c7d2fe;
+    background: rgba(79, 70, 229, 0.16);
+}
+
+.pill-cyan {
+    border-color: rgba(34, 211, 238, 0.42);
+    color: #a5f3fc;
+    background: rgba(8, 145, 178, 0.16);
+}
+
+.pill-emerald {
+    border-color: rgba(52, 211, 153, 0.42);
+    color: #a7f3d0;
+    background: rgba(5, 150, 105, 0.16);
+}
+
+/* Command Input Stage */
+.composer-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.composer-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.lens-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    padding: 0.26rem 0.7rem;
+    border-radius: 999px;
+}
+
+.stTextArea textarea {
+    background: rgba(11, 17, 32, 0.78) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    border-radius: 16px !important;
+    color: #f8fafc !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    padding: 0.95rem 1.1rem !important;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease !important;
+}
+
+.stTextArea textarea:focus {
+    background: rgba(15, 23, 42, 0.9) !important;
+    border-color: rgba(99, 102, 241, 0.65) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18), inset 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Buttons & Micro-Interactions */
+.stButton > button {
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.stButton > button:not([kind="primary"]) {
+    background: rgba(15, 23, 42, 0.75) !important;
+    color: #e2e8f0 !important;
+    border: 1px solid rgba(148, 163, 184, 0.22) !important;
+    backdrop-filter: blur(8px);
+}
+
+.stButton > button:not([kind="primary"]):hover {
+    background: rgba(30, 41, 59, 0.92) !important;
+    border-color: rgba(129, 140, 248, 0.45) !important;
+    transform: translateY(-1.5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.stButton > button[kind="primary"] {
+    position: relative;
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 48%, #0891b2 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(165, 180, 252, 0.45) !important;
+    padding: 0.68rem 1.35rem !important;
+    box-shadow: 0 10px 28px rgba(79, 70, 229, 0.38), 0 1px 0 rgba(255, 255, 255, 0.2) inset !important;
+}
+
+.stButton > button[kind="primary"]:hover {
+    transform: translateY(-2px) scale(1.008);
+    box-shadow: 0 16px 34px rgba(6, 182, 212, 0.35), 0 10px 28px rgba(79, 70, 229, 0.42) !important;
+    border-color: #67e8f9 !important;
+}
+
+.stButton > button[kind="primary"]:active {
+    transform: translateY(0px) scale(0.992);
+}
+
+/* Telemetry Strip */
+.telemetry-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+    background: rgba(12, 19, 36, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 14px;
+    padding: 0.62rem 1rem;
+    margin-bottom: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.77rem;
+    color: #94a3b8;
+    animation: cardFadeUp 0.4s ease-out both;
+}
+
+.telemetry-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+    margin-right: 0.4rem;
+    animation: pulseGlow 2.2s infinite ease-in-out;
+}
 
 /* 4-Card Executive KPI Strip */
 .kpi-card {
-    background: var(--bg-card);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--border-subtle);
-    border-radius: 16px;
-    padding: 1.15rem 1.25rem;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(19, 29, 52, 0.78) 0%, rgba(12, 18, 34, 0.72) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--hairline-border);
+    border-radius: 18px;
+    padding: 1.25rem 1.35rem;
     height: 100%;
-    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-    animation: fadeSlideUp 0.45s ease-out;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    animation: cardFadeUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .kpi-card:hover {
-    transform: translateY(-3px);
-    background: var(--bg-card-hover);
-    border-color: var(--border-accent);
-    box-shadow: 0 14px 32px rgba(99, 102, 241, 0.16);
+    transform: translateY(-4px);
+    border-color: var(--hairline-strong);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.44), 0 0 28px rgba(99, 102, 241, 0.15);
 }
 
 .kpi-label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: 0.69rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--text-secondary);
-    margin-bottom: 0.45rem;
+    letter-spacing: 0.08em;
+    color: var(--text-slate);
+    margin-bottom: 0.5rem;
 }
 
 .kpi-value {
-    font-size: 1.38rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    line-height: 1.25;
-    margin-bottom: 0.35rem;
+    font-size: 1.42rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-ink);
+    line-height: 1.22;
+    margin-bottom: 0.38rem;
 }
 
 .kpi-meta {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    line-height: 1.35;
+    font-size: 0.81rem;
+    color: var(--text-slate);
+    line-height: 1.4;
 }
 
-/* Editorial Content Cards */
-.glass-card {
-    background: var(--bg-card);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--border-subtle);
+/* Three-Tier Taxonomy Cards */
+.taxonomy-box {
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.82), rgba(10, 15, 29, 0.78));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(129, 140, 248, 0.22);
     border-radius: 16px;
+    padding: 1.05rem 1.2rem;
+    height: 100%;
+    margin-bottom: 0.75rem;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    animation: cardFadeUp 0.52s ease-out both;
+}
+
+.taxonomy-box:hover {
+    transform: translateY(-2px);
+    border-color: rgba(103, 232, 249, 0.42);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.taxonomy-tier-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #818cf8;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.35rem;
+}
+
+.taxonomy-tier-body {
+    font-size: 0.86rem;
+    color: #cbd5e1;
+    line-height: 1.52;
+}
+
+/* Glassmorphic Editorial Cards */
+.glass-card {
+    background: linear-gradient(160deg, rgba(17, 26, 48, 0.76) 0%, rgba(11, 17, 32, 0.72) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--hairline-border);
+    border-radius: 18px;
     padding: 1.35rem 1.45rem;
-    margin-bottom: 1rem;
-    transition: border-color 0.22s ease, transform 0.22s ease;
+    margin-bottom: 1.05rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    animation: cardFadeUp 0.45s ease-out both;
 }
 
 .glass-card:hover {
+    transform: translateY(-2px);
     border-color: rgba(148, 163, 184, 0.28);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
 }
 
 .card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 0.75rem;
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.6rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.65rem;
     border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 .card-title {
-    font-size: 1.02rem;
+    font-size: 1.03rem;
     font-weight: 700;
+    letter-spacing: -0.015em;
     color: #f8fafc;
     margin: 0;
 }
@@ -243,124 +484,152 @@ header[data-testid="stHeader"] {
     align-items: center;
     gap: 0.35rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 0.24rem 0.68rem;
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.26rem 0.72rem;
     border-radius: 999px;
     white-space: nowrap;
 }
 
 .risk-low {
-    background: rgba(16, 185, 129, 0.14);
+    background: rgba(16, 185, 129, 0.15);
     color: #6ee7b7;
     border: 1px solid rgba(16, 185, 129, 0.38);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.12);
 }
 
 .risk-verify {
-    background: rgba(245, 158, 11, 0.15);
+    background: rgba(245, 158, 11, 0.16);
     color: #fcd34d;
-    border: 1px solid rgba(245, 158, 11, 0.4);
+    border: 1px solid rgba(245, 158, 11, 0.42);
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.12);
 }
 
 .risk-high {
-    background: rgba(244, 63, 94, 0.15);
+    background: rgba(244, 63, 94, 0.16);
     color: #fda4af;
-    border: 1px solid rgba(244, 63, 94, 0.4);
+    border: 1px solid rgba(244, 63, 94, 0.42);
+    box-shadow: 0 0 14px rgba(244, 63, 94, 0.14);
 }
 
-/* Taxonomy Pill Strip */
-.taxonomy-box {
-    background: rgba(13, 20, 36, 0.8);
-    border: 1px solid rgba(99, 102, 241, 0.22);
-    border-radius: 14px;
-    padding: 0.95rem 1.15rem;
-    margin-bottom: 1rem;
-}
-
-.taxonomy-tier-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.73rem;
-    font-weight: 700;
-    color: #818cf8;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 0.25rem;
-}
-
-.taxonomy-tier-body {
-    font-size: 0.85rem;
-    color: #cbd5e1;
-    line-height: 1.45;
-}
-
-/* Styled List Items */
+/* Audit & Workflow List Items */
 .audit-item {
-    background: rgba(15, 23, 42, 0.62);
-    border-left: 3px solid var(--accent-indigo);
-    border-radius: 8px;
-    padding: 0.72rem 0.95rem;
-    margin-bottom: 0.55rem;
+    background: rgba(13, 20, 38, 0.68);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-left: 3.5px solid #6366f1;
+    border-radius: 12px;
+    padding: 0.78rem 1rem;
+    margin-bottom: 0.6rem;
     font-size: 0.9rem;
-    line-height: 1.5;
+    line-height: 1.52;
     color: #e2e8f0;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
-.audit-item.amber { border-left-color: var(--accent-amber); }
-.audit-item.rose { border-left-color: var(--accent-rose); }
-.audit-item.emerald { border-left-color: var(--accent-emerald); }
-.audit-item.cyan { border-left-color: var(--accent-cyan); }
+.audit-item:hover {
+    transform: translateX(3px);
+    background: rgba(20, 30, 56, 0.85);
+    border-color: rgba(148, 163, 184, 0.22);
+}
 
-/* Tabs Polish */
+.audit-item.amber { border-left-color: #f59e0b; }
+.audit-item.rose { border-left-color: #f43f5e; }
+.audit-item.emerald { border-left-color: #10b981; }
+.audit-item.cyan { border-left-color: #22d3ee; }
+
+/* Navigation Tabs */
 .stTabs [data-baseweb="tab-list"] {
     gap: 0.45rem;
-    background: rgba(13, 20, 36, 0.82);
-    padding: 0.42rem;
-    border-radius: 14px;
-    border: 1px solid var(--border-subtle);
+    background: rgba(11, 17, 32, 0.82);
+    backdrop-filter: blur(12px);
+    padding: 0.45rem;
+    border-radius: 16px;
+    border: 1px solid var(--hairline-border);
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
 }
 
 .stTabs [data-baseweb="tab"] {
-    border-radius: 10px;
-    padding: 0.58rem 1rem;
+    border-radius: 11px;
+    padding: 0.6rem 1.05rem;
     font-weight: 600;
     font-size: 0.88rem;
     color: #94a3b8;
+    border: 1px solid transparent;
     transition: all 0.2s ease;
 }
 
+.stTabs [data-baseweb="tab"]:hover {
+    color: #e2e8f0;
+    background: rgba(30, 41, 59, 0.55);
+}
+
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(6, 182, 212, 0.22)) !important;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(8, 145, 178, 0.22)) !important;
     color: #ffffff !important;
-    border: 1px solid rgba(99, 102, 241, 0.45) !important;
+    border: 1px solid rgba(129, 140, 248, 0.48) !important;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.22);
 }
 
-/* Primary Action Button */
-.stButton > button[kind="primary"] {
-    background: linear-gradient(135deg, #4f46e5 0%, #0891b2 100%);
-    color: #ffffff;
-    border: 1px solid rgba(129, 140, 248, 0.45);
-    border-radius: 12px;
-    font-weight: 600;
-    padding: 0.62rem 1.25rem;
-    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.35);
-    transition: all 0.22s ease;
+/* Code & Dataframe Polish */
+.stCode {
+    border-radius: 14px !important;
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
-.stButton > button[kind="primary"]:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 28px rgba(6, 182, 212, 0.38);
-    border-color: #67e8f9;
+[data-testid="stDataFrame"] {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.16);
 }
 
-/* Animations */
-@keyframes fadeSlideDown {
-    from { opacity: 0; transform: translateY(-10px); }
+/* Checkboxes */
+.stCheckbox label {
+    background: rgba(13, 20, 38, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    border-radius: 11px;
+    padding: 0.55rem 0.85rem;
+    width: 100%;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.stCheckbox label:hover {
+    background: rgba(20, 30, 56, 0.78);
+    border-color: rgba(129, 140, 248, 0.35);
+}
+
+/* Keyframe Animations */
+@keyframes heroEntrance {
+    from { opacity: 0; transform: translateY(-12px) scale(0.992); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cardFadeUp {
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes pulseGlow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(1.25); }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .hero-banner {
+        padding: 1.35rem 1.25rem;
+        border-radius: 18px;
+    }
+    .kpi-card, .glass-card, .taxonomy-box {
+        padding: 1rem 1.05rem;
+        border-radius: 14px;
+    }
+    .kpi-value {
+        font-size: 1.22rem;
+    }
 }
 </style>
 """
@@ -671,10 +940,8 @@ Ensure `severity` values are strictly one of: `"LOW"`, `"VERIFY"`, or `"HIGH"`. 
 # ==============================================================================
 # 4. GROQ INFERENCE & RESILIENT JSON / MARKDOWN FALLBACK HANDLER
 # ==============================================================================
-def resolve_groq_api_key(sidebar_key: str) -> str:
-    """Resolve GROQ_API_KEY from sidebar input, st.secrets, or environment."""
-    if sidebar_key and sidebar_key.strip():
-        return sidebar_key.strip()
+def resolve_groq_api_key(sidebar_key: str = "") -> str:
+    """Resolve GROQ_API_KEY from st.secrets or environment."""
     try:
         if "GROQ_API_KEY" in st.secrets and st.secrets["GROQ_API_KEY"]:
             return str(st.secrets["GROQ_API_KEY"]).strip()
@@ -901,7 +1168,7 @@ def run_sociogen_analysis(
         return parsed, telemetry, None
 
     except AuthenticationError:
-        return None, {}, "Invalid Groq API Key. Please verify your key in the sidebar (starts with `gsk_...`)."
+        return None, {}, "Authentication failed with configured Groq credentials. Please verify `GROQ_API_KEY` in Streamlit Secrets."
     except RateLimitError:
         return None, {}, "Groq rate limit reached. Wait a few seconds or switch to `llama-3.1-8b-instant` (Eco Mode)."
     except APIConnectionError:
@@ -1096,30 +1363,25 @@ def on_preset_change() -> None:
 
 
 # ==============================================================================
-# 7. SIDEBAR CONTROLS: AUTH, PRESETS, IS DEPARTMENT LENS & MODEL PARAMETERS
+# 7. SIDEBAR CONTROLS: PRESETS, IS DEPARTMENT LENS & MODEL PARAMETERS
 # ==============================================================================
+active_api_key = resolve_groq_api_key()
+
 with st.sidebar:
-    st.markdown("### 🛡️ SocioGen Control Studio")
-    st.caption("Feuerriegel et al. (*BISE*) · Socio-Technical AI Workbench")
+    st.markdown(
+        """
+        <div class="sidebar-brand">
+            <h2 class="sidebar-brand-title">🛡️ SocioGen Studio</h2>
+            <p class="sidebar-brand-sub">Feuerriegel et al. (<em>BISE</em>) · Socio-Technical AI Control Plane</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    with st.expander("🔑 Groq API Authentication", expanded=True):
-        manual_key = st.text_input(
-            "Groq API Key",
-            type="password",
-            placeholder="gsk_...",
-            help="Reads GROQ_API_KEY from Streamlit Secrets or environment automatically, or paste your key here.",
-        )
-        active_api_key = resolve_groq_api_key(manual_key)
-        if active_api_key:
-            st.success("API Key Connected (Ready)", icon="✅")
-        else:
-            st.warning("Enter your Groq API key to run live audits.", icon="⚠️")
-
-    st.markdown("---")
-
-    st.markdown("#### ⚡ Instant Demo Presets")
+    st.markdown('<div class="sidebar-section-label">⚡ Instant Demo Presets</div>', unsafe_allow_html=True)
     st.selectbox(
-        "Load Curated Scenario (<10s Test)",
+        "Load Curated Scenario",
+        label_visibility="collapsed",
         options=list(DEMO_PRESETS.keys()),
         index=list(DEMO_PRESETS.keys()).index(st.session_state.selected_preset),
         key="preset_selector",
@@ -1130,9 +1392,10 @@ with st.sidebar:
 
     st.markdown("---")
 
-    st.markdown("#### 🏛️ IS Department Lens")
+    st.markdown('<div class="sidebar-section-label">🏛️ IS Research Department Lens</div>', unsafe_allow_html=True)
     department_choice = st.selectbox(
         "7 Future Research Domains",
+        label_visibility="collapsed",
         options=list(IS_DEPARTMENTS.keys()),
         index=list(IS_DEPARTMENTS.keys()).index(st.session_state.selected_department),
         help="Maps your workflow to one of the 7 Information Systems departments in Feuerriegel et al.",
@@ -1142,7 +1405,7 @@ with st.sidebar:
 
     st.markdown("---")
 
-    st.markdown("#### ⚙️ Inference & Audit Parameters")
+    st.markdown('<div class="sidebar-section-label">⚙️ Inference &amp; Governance Controls</div>', unsafe_allow_html=True)
     model_choice = st.selectbox(
         "Groq Foundation Model",
         options=list(GROQ_MODELS.keys()),
@@ -1190,7 +1453,16 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.markdown("#### 📝 Workflow, Business Problem, or AI Draft to Co-Create & Audit")
+st.markdown(
+    f"""
+    <div class="composer-header-row">
+        <h4 class="composer-title">📝 Workflow, Business Problem, or AI Draft to Co-Create &amp; Audit</h4>
+        <span class="lens-chip">🏛️ Active Lens: <strong style="color:#a5b4fc;">{department_choice.split('. ')[1]}</strong></span>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 scenario_text = st.text_area(
     label="Scenario Input",
     label_visibility="collapsed",
@@ -1199,7 +1471,7 @@ scenario_text = st.text_area(
     placeholder="Describe a business workflow, enterprise AI use case, process bottleneck, or paste an AI-generated draft to audit for hallucinations, bias, IP risk, and Shadow IT...",
 )
 
-col_action_1, col_action_2, col_action_3 = st.columns([2.2, 1.3, 1.5])
+col_action_1, col_action_2 = st.columns([3.2, 1.0])
 with col_action_1:
     run_clicked = st.button(
         "🚀 Run Socio-Technical Co-Creation & Risk Audit",
@@ -1212,17 +1484,10 @@ with col_action_2:
         st.session_state.analysis_result = None
         st.session_state.analysis_telemetry = {}
         st.rerun()
-with col_action_3:
-    st.markdown(
-        f"<div style='padding-top:0.55rem; font-size:0.82rem; color:#94a3b8; text-align:right;'>"
-        f"Active Lens: <strong style='color:#e2e8f0;'>{department_choice.split('. ')[1]}</strong>"
-        f"</div>",
-        unsafe_allow_html=True,
-    )
 
 if run_clicked:
     if not active_api_key:
-        st.error("🔑 **Missing Groq API Key:** Please paste your `GROQ_API_KEY` in the left sidebar (or configure `st.secrets`) before running an audit.")
+        st.error("⚠️ **Secrets Configuration Required:** Add `GROQ_API_KEY` to your Streamlit Cloud Secrets (`st.secrets`) or environment variables to run live audits.")
     elif not scenario_text or len(scenario_text.strip()) < 15:
         st.warning("✍️ **Scenario Too Short:** Please enter at least a couple of sentences describing your workflow or select a demo preset from the sidebar.")
     else:
@@ -1255,26 +1520,30 @@ if result:
     trust_score = int(kpis.get("trust_score", 75))
 
     if trust_score >= 80:
-        score_color = "#10b981"
+        score_color = "#34d399"
         score_icon = "🟢"
     elif trust_score >= 60:
-        score_color = "#f59e0b"
+        score_color = "#fbbf24"
         score_icon = "🟡"
     else:
-        score_color = "#f43f5e"
+        score_color = "#fb7185"
         score_icon = "🔴"
 
-    st.markdown("---")
+    st.markdown("<div style='height:0.65rem;'></div>", unsafe_allow_html=True)
 
     st.markdown(
         f"""
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
-                    gap:0.5rem; margin-bottom:0.85rem; font-size:0.79rem; color:#94a3b8;
-                    font-family:'JetBrains Mono', monospace;">
-            <span>⚡ GROQ LPU TELEMETRY: <strong style="color:#67e8f9;">{telemetry.get('latency_sec', 0)}s</strong> latency ·
-            <strong style="color:#a5b4fc;">{telemetry.get('tokens_per_sec', 0)} tok/s</strong> ·
-            {telemetry.get('total_tokens', 0)} total tokens</span>
-            <span>MODEL: <strong style="color:#e2e8f0;">{telemetry.get('model_id', '')}</strong> · {telemetry.get('strictness', '')}</span>
+        <div class="telemetry-bar">
+            <div>
+                <span class="telemetry-dot"></span>
+                GROQ LPU TELEMETRY: <strong style="color:#67e8f9;">{telemetry.get('latency_sec', 0)}s</strong> latency ·
+                <strong style="color:#a5b4fc;">{telemetry.get('tokens_per_sec', 0)} tok/s</strong> ·
+                <strong style="color:#e2e8f0;">{telemetry.get('total_tokens', 0)}</strong> tokens
+            </div>
+            <div>
+                MODEL: <strong style="color:#e2e8f0;">{telemetry.get('model_id', '')}</strong> ·
+                <span style="color:#6ee7b7;">{telemetry.get('strictness', '')}</span>
+            </div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -1297,7 +1566,7 @@ if result:
             f"""
             <div class="kpi-card">
                 <div class="kpi-label">2. Primary Risk Vector</div>
-                <div class="kpi-value" style="font-size:1.15rem;">⚠️ {kpis.get('primary_risk_vector', 'Epistemic Drift')}</div>
+                <div class="kpi-value" style="font-size:1.18rem;">⚠️ {kpis.get('primary_risk_vector', 'Epistemic Drift')}</div>
                 <div class="kpi-meta">Priority socio-technical boundary</div>
             </div>
             """,
@@ -1308,7 +1577,7 @@ if result:
             f"""
             <div class="kpi-card">
                 <div class="kpi-label">3. Human-in-the-Loop Gate</div>
-                <div class="kpi-value" style="font-size:1.15rem;">🧑‍⚖️ {kpis.get('hitl_gate_status', 'Mandatory Review')}</div>
+                <div class="kpi-value" style="font-size:1.18rem;">🧑‍⚖️ {kpis.get('hitl_gate_status', 'Mandatory Review')}</div>
                 <div class="kpi-meta">{kpis.get('hitl_gate_detail', 'Human accountability checkpoint')}</div>
             </div>
             """,
@@ -1319,14 +1588,14 @@ if result:
             f"""
             <div class="kpi-card">
                 <div class="kpi-label">4. Sustainability / Compute</div>
-                <div class="kpi-value" style="font-size:1.15rem;">🌱 {kpis.get('sustainability_summary', 'Frugal LPU')}</div>
+                <div class="kpi-value" style="font-size:1.18rem;">🌱 {kpis.get('sustainability_summary', 'Frugal LPU')}</div>
                 <div class="kpi-meta">{GROQ_MODELS.get(telemetry.get('model_id', ''), {}).get('sustainability_tag', 'Green AI Optimized')}</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    st.markdown("<div style='height:0.85rem;'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:0.9rem;'></div>", unsafe_allow_html=True)
 
     tx1, tx2, tx3 = st.columns(3)
     with tx1:
@@ -1360,6 +1629,8 @@ if result:
             unsafe_allow_html=True,
         )
 
+    st.markdown("<div style='height:0.45rem;'></div>", unsafe_allow_html=True)
+
     tab1, tab2, tab3, tab4 = st.tabs([
         "🧩 1. Co-Creation & BPM Blueprint",
         "🔍 2. Hallucination & Verifiability Audit",
@@ -1376,7 +1647,7 @@ if result:
                     <h4 class="card-title">🔄 Paradigm Lens: Discriminative Analytics P(Y|X) vs. Generative Co-Creation P(X,Y)</h4>
                     <span class="risk-badge risk-low">🟢 HYBRID INTELLIGENCE</span>
                 </div>
-                <p style="color:#cbd5e1; font-size:0.93rem; margin:0; line-height:1.55;">
+                <p style="color:#cbd5e1; font-size:0.94rem; margin:0; line-height:1.6;">
                     {t1.get('paradigm_shift_note', '')}
                 </p>
             </div>
@@ -1395,10 +1666,12 @@ if result:
             for gate in t1.get("human_judgment_checkpoints", []):
                 st.markdown(f'<div class="audit-item emerald">✅ {gate}</div>', unsafe_allow_html=True)
 
+        st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
         st.markdown("##### ⚙️ End-to-End BPM Optimization Sequence")
         for idx, step in enumerate(t1.get("bpm_optimization_steps", []), start=1):
             st.markdown(f'<div class="audit-item"><strong>Phase {idx}:</strong> {step}</div>', unsafe_allow_html=True)
 
+        st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
         st.markdown("##### 📐 Enterprise Modeling Specification (BPMN 2.0 / UML / ER Blueprint)")
         st.code(str(t1.get("enterprise_model_spec", "")), language="text")
 
@@ -1412,7 +1685,7 @@ if result:
                     <h4 class="card-title">🔬 Claim, Assumption &amp; Epistemic Boundary Matrix</h4>
                     {overall_badge}
                 </div>
-                <p style="color:#94a3b8; font-size:0.88rem; margin:0;">
+                <p style="color:#94a3b8; font-size:0.9rem; margin:0; line-height:1.55;">
                     Decomposes probabilistic next-token synthesis into verified facts, hidden assumptions, and temporal drift risks.
                 </p>
             </div>
@@ -1439,6 +1712,7 @@ if result:
             for item in t2.get("knowledge_cutoff_and_drift_risks", []):
                 st.markdown(f'<div class="audit-item cyan">🕒 {item}</div>', unsafe_allow_html=True)
 
+        st.markdown("<div style='height:0.45rem;'></div>", unsafe_allow_html=True)
         st.markdown("##### ☑️ Interactive Human Verification Checklist")
         for idx, check_item in enumerate(t2.get("verification_checklist", [])):
             st.checkbox(check_item, key=f"verify_chk_{idx}")
@@ -1462,10 +1736,10 @@ if result:
                                     <h4 class="card-title">{p.get('pillar', 'Governance Pillar')}</h4>
                                     {badge_html}
                                 </div>
-                                <p style="color:#cbd5e1; font-size:0.87rem; margin-bottom:0.55rem;">
+                                <p style="color:#cbd5e1; font-size:0.88rem; line-height:1.55; margin-bottom:0.6rem;">
                                     <strong style="color:#f8fafc;">Exposure:</strong> {p.get('risk_analysis', '')}
                                 </p>
-                                <p style="color:#93c5fd; font-size:0.86rem; margin:0;">
+                                <p style="color:#93c5fd; font-size:0.87rem; line-height:1.55; margin:0;">
                                     <strong style="color:#67e8f9;">Guardrail Control:</strong> {p.get('guardrail_control', '')}
                                 </p>
                             </div>
@@ -1473,6 +1747,7 @@ if result:
                             unsafe_allow_html=True,
                         )
 
+        st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
         st.markdown("##### 🔐 Enterprise Shadow IT & Data Classification Governance Matrix")
         matrix_rows = t3.get("shadow_it_data_matrix", [])
         if matrix_rows:
@@ -1489,6 +1764,7 @@ if result:
                 hide_index=True,
             )
 
+        st.markdown("<div style='height:0.45rem;'></div>", unsafe_allow_html=True)
         st.markdown("##### 📋 Organizational Compliance Sign-Off Checklist")
         for idx, comp_item in enumerate(t3.get("compliance_checklist", [])):
             st.checkbox(comp_item, key=f"gov_chk_{idx}")
@@ -1502,7 +1778,7 @@ if result:
                     <h4 class="card-title">🗣️ {t4.get('headline', 'Plain-Language Executive & Stakeholder Brief')}</h4>
                     <span class="risk-badge risk-low">🟢 HCI · XAI CALIBRATED</span>
                 </div>
-                <div style="color:#e2e8f0; font-size:0.95rem; line-height:1.68; white-space:pre-line;">
+                <div style="color:#e2e8f0; font-size:0.96rem; line-height:1.72; white-space:pre-line;">
                     {t4.get('plain_language_summary', '')}
                 </div>
             </div>
@@ -1526,17 +1802,18 @@ if result:
                         unsafe_allow_html=True,
                     )
 
+        st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
         st.markdown("##### 🎯 Leadership & Regulator Talking Points")
         for pt in t4.get("stakeholder_talking_points", []):
             st.markdown(f'<div class="audit-item emerald">💬 {pt}</div>', unsafe_allow_html=True)
 
-        st.markdown("---")
+        st.markdown("<div style='height:0.5rem;'></div>", unsafe_allow_html=True)
         md_report = generate_markdown_report(
             scenario_prompt=st.session_state.last_audited_prompt or scenario_text,
             data=result,
             telemetry=telemetry,
         )
-        dl_col1, dl_col2 = st.columns([1.4, 2.6])
+        dl_col1, dl_col2 = st.columns([1.45, 2.55])
         with dl_col1:
             st.download_button(
                 label="📥 Download Complete Audit Report (.md)",
@@ -1553,16 +1830,16 @@ if result:
             )
 
 else:
-    st.markdown("---")
+    st.markdown("<div style='height:0.65rem;'></div>", unsafe_allow_html=True)
     st.markdown("#### 🧭 Research-to-Practice Architecture (Feuerriegel et al.)")
     g1, g2, g3, g4 = st.columns(4)
     with g1:
         st.markdown(
             """
-            <div class="glass-card">
+            <div class="glass-card" style="height:100%;">
                 <div class="taxonomy-tier-title">Module 01</div>
-                <h4 class="card-title" style="margin-bottom:0.4rem;">🧩 Co-Creation &amp; BPM</h4>
-                <p style="font-size:0.84rem; color:#94a3b8; margin:0;">
+                <h4 class="card-title" style="margin-bottom:0.45rem;">🧩 Co-Creation &amp; BPM</h4>
+                <p style="font-size:0.85rem; color:#94a3b8; line-height:1.55; margin:0;">
                     Splits workflows into AI agentic drafting vs. mandatory human judgment checkpoints with BPMN/UML specs.
                 </p>
             </div>
@@ -1572,10 +1849,10 @@ else:
     with g2:
         st.markdown(
             """
-            <div class="glass-card">
+            <div class="glass-card" style="height:100%;">
                 <div class="taxonomy-tier-title">Module 02</div>
-                <h4 class="card-title" style="margin-bottom:0.4rem;">🔍 Hallucination Audit</h4>
-                <p style="font-size:0.84rem; color:#94a3b8; margin:0;">
+                <h4 class="card-title" style="margin-bottom:0.45rem;">🔍 Hallucination Audit</h4>
+                <p style="font-size:0.85rem; color:#94a3b8; line-height:1.55; margin:0;">
                     Separates grounded facts from probabilistic assumptions, cut-off blindness, and verification steps.
                 </p>
             </div>
@@ -1585,10 +1862,10 @@ else:
     with g3:
         st.markdown(
             """
-            <div class="glass-card">
+            <div class="glass-card" style="height:100%;">
                 <div class="taxonomy-tier-title">Module 03</div>
-                <h4 class="card-title" style="margin-bottom:0.4rem;">🛡️ 6-Pillar Guardrails</h4>
-                <p style="font-size:0.84rem; color:#94a3b8; margin:0;">
+                <h4 class="card-title" style="margin-bottom:0.45rem;">🛡️ 6-Pillar Guardrails</h4>
+                <p style="font-size:0.85rem; color:#94a3b8; line-height:1.55; margin:0;">
                     Evaluates Bias, Copyright/IP, Shadow IT privacy, Green AI compute efficiency, and calibrated trust.
                 </p>
             </div>
@@ -1598,10 +1875,10 @@ else:
     with g4:
         st.markdown(
             """
-            <div class="glass-card">
+            <div class="glass-card" style="height:100%;">
                 <div class="taxonomy-tier-title">Module 04</div>
-                <h4 class="card-title" style="margin-bottom:0.4rem;">📢 XAI &amp; MD Export</h4>
-                <p style="font-size:0.84rem; color:#94a3b8; margin:0;">
+                <h4 class="card-title" style="margin-bottom:0.45rem;">📢 XAI &amp; MD Export</h4>
+                <p style="font-size:0.85rem; color:#94a3b8; line-height:1.55; margin:0;">
                     Translates technical trade-offs into plain executive language with one-click Markdown report download.
                 </p>
             </div>

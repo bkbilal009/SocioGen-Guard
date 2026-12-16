@@ -640,6 +640,227 @@ section[data-testid="stSidebar"] hr {
         font-size: 1.24rem;
     }
 }
+
+/* ------------------------------------------------------------------
+   PREMIUM UI REFINEMENT LAYER
+   Visual-only overrides. No Streamlit state, business logic, or APIs.
+------------------------------------------------------------------- */
+
+/* Cleaner page rhythm and readable content width */
+.main .block-container {
+    max-width: 1460px;
+    padding-left: clamp(1rem, 3vw, 2.4rem);
+    padding-right: clamp(1rem, 3vw, 2.4rem);
+}
+
+/* Refined headings and body copy */
+.stMarkdown h1, .stMarkdown h2, .stMarkdown h3,
+.stMarkdown h4, .stMarkdown h5 {
+    letter-spacing: -0.035em;
+}
+.stMarkdown h3 {
+    margin-top: 1.35rem;
+    margin-bottom: 0.85rem;
+    color: #f1f5f9;
+}
+.stMarkdown h5 {
+    color: #dbeafe;
+    font-weight: 700;
+}
+
+/* Streamlit inputs: unified premium control surfaces */
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox [data-baseweb="select"] > div,
+.stMultiSelect [data-baseweb="select"] > div,
+.stNumberInput input {
+    background: rgba(9, 16, 32, 0.88) !important;
+    color: #f8fafc !important;
+    border: 1px solid rgba(148, 163, 184, 0.20) !important;
+    border-radius: 14px !important;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+.stTextInput input:focus,
+.stTextArea textarea:focus,
+.stNumberInput input:focus {
+    border-color: rgba(129, 140, 248, .78) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, .17) !important;
+}
+[data-baseweb="popover"] {
+    border: 1px solid rgba(129, 140, 248, .28) !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .42) !important;
+}
+[data-baseweb="menu"] {
+    background: #101a30 !important;
+}
+[data-baseweb="menu"] li:hover {
+    background: rgba(99, 102, 241, .18) !important;
+}
+
+/* Buttons: consistent sizing, depth, and keyboard accessibility */
+.stButton > button,
+.stDownloadButton > button {
+    min-height: 2.75rem;
+    border-radius: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: -.01em;
+}
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible,
+.stTabs button:focus-visible {
+    outline: 2px solid #67e8f9 !important;
+    outline-offset: 3px !important;
+}
+.stDownloadButton > button {
+    background: linear-gradient(135deg, #4338ca, #6366f1 58%, #0891b2) !important;
+    color: #fff !important;
+    border: 1px solid rgba(165, 180, 252, .48) !important;
+    box-shadow: 0 10px 26px rgba(79, 70, 229, .28) !important;
+    transition: transform .2s ease, box-shadow .2s ease !important;
+}
+.stDownloadButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 32px rgba(79, 70, 229, .38) !important;
+}
+
+/* Cards and dashboard surfaces */
+.glass-card, .kpi-card, .taxonomy-box {
+    isolation: isolate;
+}
+.glass-card {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(99, 102, 241, .075), transparent 38%),
+        linear-gradient(155deg, rgba(20, 30, 54, .88), rgba(8, 14, 28, .84));
+}
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(165, 180, 252, .72), transparent);
+    pointer-events: none;
+}
+.card-title {
+    line-height: 1.4;
+}
+.audit-item {
+    overflow-wrap: anywhere;
+}
+
+/* More legible tabs on narrow screens */
+.stTabs [data-baseweb="tab-list"] {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(129, 140, 248, .5) transparent;
+}
+.stTabs [data-baseweb="tab"] {
+    white-space: normal;
+    line-height: 1.35;
+}
+
+/* Sidebar controls */
+section[data-testid="stSidebar"] .stSelectbox,
+section[data-testid="stSidebar"] .stRadio,
+section[data-testid="stSidebar"] .stSlider {
+    margin-bottom: .65rem;
+}
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #9aaac1;
+    line-height: 1.55;
+}
+
+/* Status and data surfaces */
+[data-testid="stAlert"] {
+    border-radius: 15px !important;
+    border: 1px solid rgba(148, 163, 184, .18) !important;
+}
+[data-testid="stDataFrame"] {
+    background: rgba(10, 16, 31, .72);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+}
+hr {
+    border-color: rgba(148, 163, 184, .13) !important;
+}
+
+/* Subtle scrollbar styling */
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(4, 7, 16, .65);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, .52);
+    border: 2px solid rgba(4, 7, 16, .65);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(129, 140, 248, .72);
+}
+
+/* Mobile layout polish */
+@media (max-width: 900px) {
+    .main .block-container {
+        padding-top: 1rem;
+        padding-bottom: 2rem;
+    }
+    .hero-title {
+        font-size: clamp(1.7rem, 7vw, 2.25rem);
+    }
+    .hero-subtitle {
+        font-size: .92rem;
+    }
+    .telemetry-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .stTabs [data-baseweb="tab-list"] {
+        gap: .3rem;
+        padding: .35rem;
+    }
+    .stTabs [data-baseweb="tab"] {
+        padding: .55rem .7rem;
+        font-size: .79rem;
+    }
+}
+@media (max-width: 560px) {
+    .hero-banner {
+        padding: 1.2rem 1rem;
+    }
+    .badge-row {
+        gap: .45rem;
+    }
+    .status-pill {
+        font-size: .7rem;
+        padding: .32rem .65rem;
+    }
+    .composer-header-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .lens-chip {
+        max-width: 100%;
+        white-space: normal;
+    }
+    .stButton > button,
+    .stDownloadButton > button {
+        width: 100%;
+        min-height: 2.65rem;
+    }
+}
+
+/* Respect reduced-motion accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
 </style>
 """
 
